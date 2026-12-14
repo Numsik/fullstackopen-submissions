@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import personService from './services/persons'
 
+
 const Filter = (props) => {
   
   return(
@@ -29,11 +30,17 @@ const PersonForm = (props) => {
 }
 
 const Persons = (props) => {
+
   return (
     <>
     {props.persons.map(person => (
-        <div key={person.name}>{person.name} {person.number}</div>
+        <div key={person.name}>
+          <p>{person.name} {person.number}</p>
+           <button onClick={() => props.deletePerson(person.id)}>Delete</button>
+          </div>
+       
     ))}
+
     </>
   )
 }
@@ -67,7 +74,14 @@ const App = () => {
       })
       
     }
-    }
+  }
+
+  const deletePerson = (id) => {
+    personService.remove(id).then(() => {
+      setPersons(persons.filter(n => n.id !== id))
+    })
+  }
+
 
   
 
@@ -99,7 +113,7 @@ const App = () => {
         handleNumberChange={handleNumberChange}
       />
       <h3>Numbers</h3>
-      <Persons persons={personsToShow} />
+      <Persons persons={personsToShow} deletePerson={deletePerson}/>
     </div>
   )
 }

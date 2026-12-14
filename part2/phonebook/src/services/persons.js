@@ -11,4 +11,10 @@ const create = newObject => {
     return request.then(response => response.data)
 }
 
-export default {getAll,create}
+//toto prostre odstrani tu danou vec z url cely
+const remove = (id) => {
+    return axios.delete(`${baseUrl}/${id}`)
+
+}
+
+export default {getAll,create,remove}
