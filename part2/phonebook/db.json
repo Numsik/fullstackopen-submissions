@@ -1,14 +1,14 @@
 {
   "persons": [
     {
-      "name": "honza",
-      "number": "64569464654654",
-      "id": "N6qe4jOfAMI"
-    },
-    {
       "name": "645646",
       "number": "46546542423131",
       "id": "GzT-8WqHPGE"
+    },
+    {
+      "name": "ahoj",
+      "number": "878",
+      "id": "_79X7SzxnVM"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

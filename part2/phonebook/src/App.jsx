@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import personService from './services/persons'
 
 
+
 const Filter = (props) => {
   
   return(
@@ -60,10 +61,27 @@ const App = () => {
       "number": newNumber,
     }
     let samename = false
+    let personId;
     
     for(let i = 0; i < persons.length; i++){
       if(persons[i].name === personObject.name){
+        personId = persons[i].id
         samename = true;
+      }
+    }
+    if(samename){
+      const odpoved = window.confirm(`${personObject.name} is already added to phonebook, replace the old number?`)
+      if(odpoved){
+        const person = persons.find(n => n.id === personId)
+        const changedPerson = {...person,"number": newNumber}
+
+        personService.update(personId,changedPerson).then(returnedPerson => {
+          setPersons(persons.map(person => person.id === personId ? returnedPerson : person))
+          setNewName("")
+          setNewNumber("")
+        })
+        
+        
       }
     }
     if(!samename){
@@ -77,9 +95,13 @@ const App = () => {
   }
 
   const deletePerson = (id) => {
-    personService.remove(id).then(() => {
+    const deleteP = window.confirm("Are you sure")
+    if(deleteP){
+      personService.remove(id).then(() => {
       setPersons(persons.filter(n => n.id !== id))
-    })
+      })
+    }
+
   }
 
 
