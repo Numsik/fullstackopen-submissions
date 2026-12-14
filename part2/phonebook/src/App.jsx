@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
-import axios from 'axios'
-import personService from './services/persons.'
+import personService from './services/persons'
 
 const Filter = (props) => {
   
@@ -40,11 +39,10 @@ const Persons = (props) => {
 }
 const App = () => {
   const [persons, setPersons] = useState([]) 
+  //tohle vezme vsechny data a hodi je to primi do toho obejktu 
   useEffect(() => {
-    axios.get("http://localhost:3001/persons").then(response =>{
-      console.log("promise fullfilled")
-      setPersons(response.data)
-      
+    personService.getAll().then(initialPersons => {
+      setPersons(initialPersons)
     })
   },[])
 
@@ -62,14 +60,16 @@ const App = () => {
       }
     }
     if(!samename){
-      axios.post('http://localhost:3001/persons',personObject).then(response => {
-      setPersons(persons.concat(response.data))
-      setNewName("")
-      setNewNumber("")
-    })
+      personService.create(personObject).then(returnedPerson => {
+        setPersons(persons.concat(returnedPerson))
+        setNewName("")
+        setNewNumber("")
+      })
+      
+    }
     }
 
-  }
+  
 
   const [newName, setNewName] = useState('')
   const [newNumber, setNewNumber] = useState('')
