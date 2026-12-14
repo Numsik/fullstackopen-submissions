@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
+import personService from './services/persons.'
 
 const Filter = (props) => {
   
@@ -40,7 +41,6 @@ const Persons = (props) => {
 const App = () => {
   const [persons, setPersons] = useState([]) 
   useEffect(() => {
-    console.log("effect");
     axios.get("http://localhost:3001/persons").then(response =>{
       console.log("promise fullfilled")
       setPersons(response.data)
@@ -54,10 +54,21 @@ const App = () => {
       "name": newName,
       "number": newNumber,
     }
-
-    axios.post('http://localhost:3001/persons',personObject).then(response => {
-      
+    let samename = false
+    
+    for(let i = 0; i < persons.length; i++){
+      if(persons[i].name === personObject.name){
+        samename = true;
+      }
+    }
+    if(!samename){
+      axios.post('http://localhost:3001/persons',personObject).then(response => {
+      setPersons(persons.concat(response.data))
+      setNewName("")
+      setNewNumber("")
     })
+    }
+
   }
 
   const [newName, setNewName] = useState('')
@@ -65,34 +76,6 @@ const App = () => {
   const [search, setSearch] = useState('')
 
   const personsToShow = persons.filter((person) => person.name.toLowerCase().includes(search.toLowerCase()))
-
-  const sendIt = (event) => {
-    event.preventDefault(); //event jen kvuli tomuhle jinak na nic 
-
-
-    let object = persons
-    let samename = false
-    for(let i = 0; i < object.length; i ++){
-      if(object[i].name == newName){
-        samename = true;
-        alert(`${newName} is already added to phonebook`)
-        setNewName("")
-
-        break
-      }
-    }
-    if(!samename){
-      const nameObject = {
-      name: newName,
-      number: newNumber,
-      }
-      setPersons(persons.concat(nameObject));
-      setNewName("");
-      setNewNumber("")
-    }
-
-
-  }
 
   const handleNameChange = (event) => {
     setNewName(event.target.value);
@@ -109,7 +92,7 @@ const App = () => {
       <Filter search={search} handleSearch={handleSearch} />
       <h3>Add a new</h3>
       <PersonForm
-        onSubmit={sendIt}
+        onSubmit={addPerson}
         newName={newName}
         handleNameChange={handleNameChange}
         newNumber={newNumber}
