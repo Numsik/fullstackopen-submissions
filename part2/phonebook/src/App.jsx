@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import personService from './services/persons'
+import Notification from './components/Notification'
+import './styles.css'
 
 
 
 const Filter = (props) => {
-  
   return(
     <>
     <div>
@@ -13,6 +14,7 @@ const Filter = (props) => {
     </>
   )
 }
+
 
 const PersonForm = (props) => {
   return (
@@ -47,12 +49,19 @@ const Persons = (props) => {
 }
 const App = () => {
   const [persons, setPersons] = useState([]) 
+  const [Message, setMessage] = useState(null)
+  const [newName, setNewName] = useState('')
+  const [newNumber, setNewNumber] = useState('')
+  const [search, setSearch] = useState('')
+
   //tohle vezme vsechny data a hodi je to primi do toho obejktu 
+
   useEffect(() => {
     personService.getAll().then(initialPersons => {
       setPersons(initialPersons)
     })
   },[])
+
 
   const addPerson = (event) => {
     event.preventDefault();
@@ -62,6 +71,8 @@ const App = () => {
     }
     let samename = false
     let personId;
+
+    
     
     for(let i = 0; i < persons.length; i++){
       if(persons[i].name === personObject.name){
@@ -74,11 +85,22 @@ const App = () => {
       if(odpoved){
         const person = persons.find(n => n.id === personId)
         const changedPerson = {...person,"number": newNumber}
-
+       
         personService.update(personId,changedPerson).then(returnedPerson => {
           setPersons(persons.map(person => person.id === personId ? returnedPerson : person))
+          const personMessage = personObject.name
+          const personNumber = personObject.number
           setNewName("")
           setNewNumber("")
+          setMessage(`Changed number for ${personMessage} to ${personNumber}`)
+          setTimeout(() => {
+            setMessage(null)
+          },3000)
+        }).catch(error => {
+          setMessage(`Changed number for ${personObject.name} ${error}`)
+          setTimeout(() => {
+            setMessage(null)
+          },3000)
         })
         
         
@@ -86,9 +108,15 @@ const App = () => {
     }
     if(!samename){
       personService.create(personObject).then(returnedPerson => {
+        const personMessage = personObject.name
         setPersons(persons.concat(returnedPerson))
         setNewName("")
         setNewNumber("")
+        setMessage(`Added ${personMessage}`)
+        setTimeout(() => {
+          setMessage(null)
+        },3000)
+
       })
       
     }
@@ -104,13 +132,6 @@ const App = () => {
 
   }
 
-
-  
-
-  const [newName, setNewName] = useState('')
-  const [newNumber, setNewNumber] = useState('')
-  const [search, setSearch] = useState('')
-
   const personsToShow = persons.filter((person) => person.name.toLowerCase().includes(search.toLowerCase()))
 
   const handleNameChange = (event) => {
@@ -125,6 +146,7 @@ const App = () => {
   return (
     <div>
       <h2>Phonebook</h2>
+      <Notification message={Message}/>
       <Filter search={search} handleSearch={handleSearch} />
       <h3>Add a new</h3>
       <PersonForm
