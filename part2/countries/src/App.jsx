@@ -24,7 +24,7 @@ function App() {
     <>
     <div>find countries <input onChange={changeInputCountries}/></div>
 
-    {countriesToShow.length > 10 ? <div>to many countries to show</div> : countriesToShow.length !== 1 ? countriesToShow.map((country => <div key={country.cioc}>{country.name.common}</div>)) : ""}
+    {countriesToShow.length > 10 ? <div>to many countries to show</div> : countriesToShow.length !== 1 ? countriesToShow.map((country => <div key={country.cioc}>{country.name.common}<button>Show</button></div>)) : ""}
     {countriesToShow.length === 1 ? countriesToShow.map((country) => <div key={country.cioc}>
       <h1>{country.name.common}</h1>
       <p>      
@@ -32,7 +32,7 @@ function App() {
         {country.area}
       </p>
       <div>
-        {country.languages.map((lang) => {<p>{lang}</p>})}
+        {Object.values(country.languages).map((lang) => <p key={lang}>{lang}</p>)}
       </div>
       <img src={country.flags.png} alt={country.flags.alt}></img>
       </div>) : ""}
