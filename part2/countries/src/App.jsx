@@ -13,7 +13,7 @@ const ShowCountry = (props) => {
       setWeather(response.data)
     }
   )
-  },[])
+  },[props.capital])
 
   //tady obrazky
 
@@ -27,15 +27,19 @@ const ShowCountry = (props) => {
     </p>
     <ul>
       {Object.values(props.languages).map((lang) => (
-        <li key={lang.id}>{lang}</li>
+        <li key={lang}>{lang}</li>
         ))}
     </ul>
       
       <img src={props.flags.png}/>
-      <h3>Weather in {props.name}</h3> 
-      <p>Temperature: {weather.main.temp} Celcius</p>
-
-      <p>Wind {weather.wind.speed} m/s</p>
+      
+      {weather ? <>
+      <h3>Weather in {props.capital}</h3> 
+        <p>Temperature: {weather.main.temp} Celcius</p>
+        <img src={`https://openweathermap.org/img/wn/${weather.weather[0].icon}@2x.png`}/>
+        <p>Wind {weather.wind.speed} m/s</p>
+      </>: ""}
+      
     </>
   );
 };
@@ -72,7 +76,7 @@ function App() {
         <div>to many countries to show</div>
       ) : countriesToShow.length !== 1 ? (
         countriesToShow.map((country) => (
-          <div key={country.cioc}>
+          <div key={country.cca3}>
             {country.name.common}
             <button onClick={() => setSendInfo(country)}>
               Show
@@ -84,7 +88,7 @@ function App() {
       )}
       {countriesToShow.length === 1
         ? countriesToShow.map((country) => (
-            <div key={country.cioc}>
+            <div key={country.cca3}>
               <h1>{country.name.common}</h1>
               <p>
                 {country.capital}
