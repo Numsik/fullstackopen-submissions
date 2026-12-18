@@ -2,6 +2,22 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 
 const ShowCountry = (props) => {
+  const[weather, setWeather] = useState(null)
+
+  const api_key = import.meta.env.VITE_SOME_KEY;
+
+  //tady pocasi info
+  useEffect(() => {
+    axios.get(`https://api.openweathermap.org/data/2.5/weather?q=${props.capital}&appid=${api_key}&units=metric`).then(
+    response => {
+      setWeather(response.data)
+    }
+  )
+  },[])
+
+  //tady obrazky
+
+
   return (
     <>
     <h2>{props.name}</h2>
@@ -11,11 +27,15 @@ const ShowCountry = (props) => {
     </p>
     <ul>
       {Object.values(props.languages).map((lang) => (
-        <li>{lang}</li>
+        <li key={lang.id}>{lang}</li>
         ))}
     </ul>
       
       <img src={props.flags.png}/>
+      <h3>Weather in {props.name}</h3> 
+      <p>Temperature: {weather.main.temp} Celcius</p>
+
+      <p>Wind {weather.wind.speed} m/s</p>
     </>
   );
 };
@@ -23,14 +43,7 @@ const ShowCountry = (props) => {
 function App() {
   const [countries, setCountries] = useState([]);
   const [showCountry, setShowcountry] = useState("");
-
-  const api_key = import.meta.env.VITE_SOME_KEY;
-
-
   const [InfoCountry, setSendInfo] = useState(null);
-  console.log(InfoCountry)
-
-
 
 
   useEffect(() => {
@@ -86,7 +99,7 @@ function App() {
             </div>
           ))
         : ""}
-        {InfoCountry  ?  <ShowCountry name={InfoCountry.name.common} languages={InfoCountry.languages} capital={InfoCountry.capital} area={InfoCountry.area} flags={InfoCountry.flags} /> : ""}
+        {InfoCountry  ?  <ShowCountry name={InfoCountry.name.common}languages={InfoCountry.languages} capital={InfoCountry.capital} area={InfoCountry.area} flags={InfoCountry.flags} /> : ""}
         
     </>
   );
