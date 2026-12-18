@@ -4,11 +4,18 @@ import axios from "axios";
 const ShowCountry = (props) => {
   return (
     <>
-      {props.name}
-      {props.capital}
+    <h2>{props.name}</h2>
+    <p>
+      {props.capital}<br></br>
       {props.area}
-      {props.languages}
-      <img src={props.flags}/>
+    </p>
+    <ul>
+      {Object.values(props.languages).map((lang) => (
+        <li>{lang}</li>
+        ))}
+    </ul>
+      
+      <img src={props.flags.png}/>
     </>
   );
 };
@@ -17,13 +24,11 @@ function App() {
   const [countries, setCountries] = useState([]);
   const [showCountry, setShowcountry] = useState("");
 
-  const [InfoCountry, setSendInfo] = useState([]);
+  const api_key = import.meta.env.VITE_SOME_KEY;
+
+
+  const [InfoCountry, setSendInfo] = useState(null);
   console.log(InfoCountry)
-  console.log(InfoCountry.name.common)
-  //console.log(InfoCountry.common.name)
-  //console.log(InfoCountry.capital)
-  //console.log(InfoCountry.area)
-  //console.log(InfoCountry.flags)
 
 
 
@@ -81,7 +86,8 @@ function App() {
             </div>
           ))
         : ""}
-        <ShowCountry name={InfoCountry.name.common} capital={InfoCountry.capital} area={InfoCountry.area} flags={InfoCountry.flags}/>
+        {InfoCountry  ?  <ShowCountry name={InfoCountry.name.common} languages={InfoCountry.languages} capital={InfoCountry.capital} area={InfoCountry.area} flags={InfoCountry.flags} /> : ""}
+        
     </>
   );
 }
